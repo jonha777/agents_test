@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.turbo/
+__pycache__/
+.pytest_cache/
+dist/
+coverage/
+.env
+reports/
+artifacts/
+*.log
+knowledge/sources/*
+knowledge/extracted/*
+knowledge/quarantine/*
+!knowledge/sources/.gitkeep
+!knowledge/extracted/.gitkeep
+!knowledge/quarantine/.gitkeep

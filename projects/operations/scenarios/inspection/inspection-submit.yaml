@@ -1,0 +1,35 @@
+schemaVersion: "1.0"
+correlationId: "inspection-submit"
+systemKey: hyy
+name: inspection-submit
+domain: operations
+risk: high
+roles:
+  - inspector
+preconditions:
+  - organization_exists
+  - inspector_has_permission
+fixtures:
+  - organization: standard
+  - inspection_task: pending
+steps:
+  - actor: inspector
+    executor: api
+    action: create_inspection_task
+  - actor: inspector
+    executor: app
+    action: upload_inspection_photo
+  - actor: inspector
+    executor: app
+    action: submit_inspection
+assertions:
+  - type: api
+    expression: response.status == 200
+  - type: business
+    expression: task.status == "completed"
+  - type: database
+    expression: audit_log.contains("submit_inspection")
+evidence:
+  - screenshot
+  - request_response
+  - trace

@@ -1,0 +1,8 @@
+{
+  "name": "@ai-test/control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc --outDir dist", "dev": "tsx src/server.ts", "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "dependencies": { "@ai-test/domain-plugin": "workspace:*" }
+}

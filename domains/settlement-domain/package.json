@@ -1,0 +1,14 @@
+{
+  "name": "@ai-test/settlement-domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "tsx validate.ts",
+    "contract": "tsx validate.ts"
+  },
+  "dependencies": {
+    "@ai-test/domain-plugin": "workspace:*",
+    "yaml": "^2.6.1"
+  }
+}

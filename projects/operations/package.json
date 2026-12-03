@@ -1,0 +1,20 @@
+{
+  "name": "@ai-test/operations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "pnpm run test:scaffold && pnpm run test:integration",
+    "test:scaffold": "tsx scenarios/inspection/inspection-submit.ts",
+    "test:integration": "tsx scenarios/inspection/inspection-submit.integration.ts",
+    "test:e2e": "pnpm run test:integration"
+  },
+  "dependencies": {
+    "@ai-test/config": "workspace:*",
+    "@ai-test/api-runner": "workspace:*",
+    "@ai-test/app-runner": "workspace:*",
+    "@ai-test/assertions": "workspace:*",
+    "@ai-test/data-factory": "workspace:*",
+    "@ai-test/scenario-dsl": "workspace:*"
+  }
+}

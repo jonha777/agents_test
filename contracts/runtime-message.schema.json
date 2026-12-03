@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-test-platform.local/contracts/runtime-message.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "correlationId", "systemKey", "projectId", "domainId", "knowledgeVersion"],
+  "properties": {
+    "schemaVersion": { "type": "string", "minLength": 1 },
+    "correlationId": { "type": "string", "minLength": 1 },
+    "systemKey": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "projectId": { "type": "string", "minLength": 1 },
+    "domainId": { "type": "string", "minLength": 1 },
+    "knowledgeVersion": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}

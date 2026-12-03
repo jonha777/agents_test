@@ -1,0 +1,6 @@
+{
+  "name": "@ai-test/performance-runner",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "test": "node --input-type=module -e \"import fs from 'node:fs'; if (!fs.existsSync('scenarios/smoke.js')) process.exit(1); console.log('k6 scenario present')\"", "test:performance": "k6 run scenarios/smoke.js" }
+}

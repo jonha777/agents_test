@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-test-platform.local/contracts/knowledge-item.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "correlationId", "id", "systemKey", "projectId", "domainId", "kind", "version", "status", "sourceRefs"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "correlationId": { "type": "string" },
+    "id": { "type": "string" },
+    "systemKey": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "projectId": { "type": "string" },
+    "domainId": { "type": "string" },
+    "kind": { "enum": ["business_rule", "state_machine", "permission", "api_contract", "ui_screen"] },
+    "version": { "type": "string" },
+    "status": { "enum": ["draft", "reviewing", "approved", "deprecated"] },
+    "content": {},
+    "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } },
+    "supersedes": { "type": "string" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": ["sourceId", "sourceVersion", "location", "contentHash"],
+      "properties": {
+        "sourceId": { "type": "string" },
+        "sourceVersion": { "type": "string" },
+        "location": { "type": "string" },
+        "contentHash": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

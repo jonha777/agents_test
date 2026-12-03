@@ -1,0 +1,40 @@
+{
+  "name": "ai-test-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "10.29.3"
+    }
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:knowledge-agent": "uv run --project services/knowledge-agent uvicorn app.main:app --reload --port 4200",
+    "build": "turbo run build",
+    "lint": "prettier --check \"packages/**/src/**/*.ts\" \"apps/**/*.ts\" \"services/workflow-worker/src/**/*.ts\" \"projects/**/*.ts\" \"domains/**/*.ts\" \"scripts/**/*.ts\"",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test && pnpm test:python",
+    "test:python": "python -m pytest services/knowledge-agent/tests services/model-evaluation/tests",
+    "test:e2e": "pnpm --filter @ai-test/operations test:e2e",
+    "test:performance": "pnpm --filter @ai-test/performance-runner test:performance",
+    "knowledge:ingest": "tsx scripts/knowledge-ingest.ts",
+    "knowledge:catalog": "node --env-file=.env --import tsx/esm scripts/catalog-openapi.ts",
+    "knowledge:verify": "python -m pytest services/model-evaluation/tests",
+    "domain:list": "tsx scripts/domain-list.ts",
+    "domain:validate": "pnpm --filter @ai-test/operations-domain validate && pnpm --filter @ai-test/settlement-domain validate",
+    "domain:contract": "pnpm --filter @ai-test/operations-domain contract && pnpm --filter @ai-test/settlement-domain contract",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@ai-test/config": "workspace:*",
+    "@types/node": "^22.10.2",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
